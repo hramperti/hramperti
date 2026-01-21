@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hernán Ramperti | Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: #11141a;
+      --text-main: #ffffff;
+      --text-muted: #888;
+      --accent: #c9a24d;
+    }
+    * { box-sizing: border-box; transition: all 0.3s ease; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+
+    header {
+      padding: 30px 6vw;
+      position: absolute;
+      width: 100%;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-text {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.5em;
+      text-transform: lowercase;
+      cursor: pointer;
+    }
+    .lang-selector {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+    }
+    .lang-selector span {
+      cursor: pointer;
+      opacity: 0.5;
+      margin-left: 10px;
+    }
+    .lang-selector span.active {
+      opacity: 1;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+
+
+    .screen { display: none; min-height: 100vh; animation: fadeIn 0.8s ease forwards; }
+    .screen.active { display: block; }
+
+
+    .hero-container {
+      height: 60vh; /* Ajustado levemente para acomodar el nuevo texto */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(10,12,16,0.7), rgba(10,12,16,1)), 
+                  url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero-content h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 300; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .hero-content .subtitle { font-size: 0.95rem; color: var(--accent); letter-spacing: 0.05em; text-transform: lowercase; display: block; margin-bottom: 20px; }
+    
+    /* Nuevo estilo para el texto descriptivo del header */
+    .hero-content p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 0.9rem;
+      color: #ccc;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: -30px 6vw 0;
+      position: relative;
+      z-index: 5;
+    }
+    .menu-card {
+      background: var(--bg-dark);
+      padding: 25px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .menu-card:hover { background: #12181f; border-color: var(--accent); }
+    .menu-card span { color: var(--accent); font-size: 0.6rem; margin-right: 15px; opacity: 0.7; }
+    .menu-card h3 { margin: 0; font-weight: 400; text-transform: lowercase; font-size: 0.9rem; }
+
+
+    .detail-container { max-width: 850px; margin: 0 auto; padding: 120px 40px 60px; }
+    .detail-container h2 { font-size: 2rem; font-weight: 300; color: var(--accent); text-transform: lowercase; margin-bottom: 20px; }
+    .detail-container p { color: var(--text-muted); font-size: 1rem; margin-bottom: 25px; }
+    .detail-container ul { list-style: none; padding: 0; margin-bottom: 30px; }
+    .detail-container li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; font-size: 0.95rem; }
+    .detail-container li::before { content: "—"; margin-right: 12px; color: var(--accent); }
+
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 8px 20px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: lowercase;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .back-btn:hover { background: var(--accent); color: white; }
+
+
+    footer { padding: 60px 6vw; text-align: center; font-size: 0.75rem; color: var(--text-muted); text-transform: lowercase; line-height: 1.8; }
+    footer strong { color: var(--text-main); display: block; margin-bottom: 5px; letter-spacing: 0.1em; text-transform: none; }
+
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+
+<header>
+  <div class="logo-text" onclick="openScreen('menu')">hernán ramperti</div>
+  <div class="lang-selector">
+    <span id="btn-es" class="active" onclick="setLanguage('es')">ES</span>
+    <span id="btn-en" onclick="setLanguage('en')">EN</span>
+  </div>
+</header>
+
+
+<section id="menu" class="screen active">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 data-key="hero-title">Servicio de Management</h1>
+      <span class="subtitle" data-key="hero-sub">proyectos inmobiliarios, corporativos e institucionales</span>
+      <p data-key="hero-desc"></p>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="openScreen('cuando')"><span>01</span><h3 data-key="m1">cuándo intervenir</h3></div>
+    <div class="menu-card" onclick="openScreen('modelos')"><span>02</span><h3 data-key="m2">modelos de negocio</h3></div>
+    <div class="menu-card" onclick="openScreen('gerenciamiento')"><span>03</span><h3 data-key="m3">gerenciamiento integral</h3></div>
+    <div class="menu-card" onclick="openScreen('reformulacion')"><span>04</span><h3 data-key="m4">reformulación de proyectos</h3></div>
+    <div class="menu-card" onclick="openScreen('equipos')"><span>05</span><h3 data-key="m5">equipos y coordinación</h3></div>
+    <div class="menu-card" onclick="openScreen('metricas')"><span>06</span><h3 data-key="m6">métricas y procesos</h3></div>
+    <div class="menu-card" onclick="openScreen('trayectoria')"><span>07</span><h3 data-key="m0">trayectoria y experiencia</h3></div>
+  </div>
+  <footer>
+    <strong>hernán ramperti</strong>
+    hramperti.durbe@gmail.com<br/>
+    +54 9 11 6990 3189
+  </footer>
+</section>
+
+
+<section id="cuando" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m1"></h2><p data-key="p1"></p><ul id="list-cuando"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="modelos" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m2"></h2><p data-key="p2"></p><ul id="list-modelos"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="gerenciamiento" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m3"></h2><p data-key="p3"></p><ul id="list-gerenciamiento"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="reformulacion" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m4"></h2><p data-key="p4"></p><ul id="list-reformulacion"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="equipos" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m5"></h2><p data-key="p5"></p><ul id="list-equipos"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="metricas" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m6"></h2><p data-key="p6"></p><ul id="list-metricas"></ul>
+    <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<section id="trayectoria" class="screen">
+  <div class="detail-container">
+    <h2 data-key="m0"></h2>
+    <p data-key="t-p1"></p>
+    <p data-key="t-p2"></p>
+    <p data-key="t-p3"></p>
+    
+    <ul id="list-trayectoria"></ul>
+    
+    <p data-key="t-p4"></p> <div class="back-btn" onclick="openScreen('menu')" data-key="back"></div>
+  </div>
+</section>
+
+
+<script>
+  const translations = {
+    es: {
+      "hero-title": "Servicio de Management",
+      "hero-sub": "proyectos inmobiliarios, corporativos e institucionales",
+      "hero-desc": "Acompaño proyectos inmobiliarios, corporativos e institucionales desde una mirada de management orientada a ordenar, alinear y ejecutar en contextos complejos. Actúo como nexo entre el comitente, los equipos técnicos y la gestión diaria, cuidando el rumbo del proyecto, los plazos y la inversión.",
+      "back": "volver",
+      "m0": "trayectoria y experiencia",
+      "m1": "cuándo intervenir",
+      "m2": "modelos de negocio",
+      "m3": "gerenciamiento integral",
+      "m4": "reformulación de proyectos",
+      "m5": "equipos y coordinación",
+      "m6": "métricas y procesos",
+      "p1": "este servicio está pensado para contextos donde el proyecto requiere una mirada externa, objetiva y con capacidad de decisión.",
+      "p2": "desarrollo y estructuración de modelos de negocio sólidos para transformar activos en unidades económicas viables.",
+      "p3": "gerenciamiento profesional de proyectos en curso, actuando como figura de control y coordinación entre actores.",
+      "p4": "intervención estratégica sobre proyectos que presentan desvíos o resultados por debajo de lo esperado.",
+      "p5": "diseño, organización y coordinación de equipos de trabajo alineando roles y dinámicas.",
+      "p6": "implementación de indicadores y procesos que permiten medir, controlar y replicar resultados.",
+      
+      /* Nueva sección de trayectoria */
+      "t-p1": "Acompaño proyectos inmobiliarios, corporativos e institucionales desde una mirada de management orientada a ordenar, alinear y sostener el control en contextos complejos. Mi trabajo se centra en transformar visiones y objetivos en procesos ejecutables, cuidando tanto el rumbo del proyecto como la inversión involucrada.",
+      "t-p2": "Mi trayectoria se construye en escenarios donde conviven múltiples actores, decisiones críticas, presupuestos sensibles y plazos exigentes. En ese marco, el desafío no es solo ejecutar, sino coordinar intereses, anticipar desvíos y aportar criterio en momentos clave de toma de decisiones.",
+      "t-p3": "Intervengo tanto en etapas iniciales como en procesos de reformulación o reordenamiento, actuando como nexo entre el comitente, los equipos técnicos y la gestión diaria. Integro planificación, control presupuestario y seguimiento operativo para asegurar coherencia entre lo proyectado y lo ejecutado.",
+      "t-p4": "Por confidencialidad profesional, los proyectos se presentan de forma genérica, priorizando describir el tipo de intervención y el valor aportado por sobre la exposición de nombres o marcas.",
+      
+      "l0": [
+        "consultor para la procuración del tesoro de la nación en arbitrajes internacionales (ciadi).",
+        "valuación para la adquisición de empresas de primera línea.",
+        "valuaciones estratégicas de proyectos y tierras para su adquisición y desarrollo.",
+        "formulación de programas y codificación para el planeamiento urbano del 'nuevo tigre' (incluyendo nordelta) y el desarrollo costero de hudson, berazategui.",
+        "gestión activa en el desarrollo de aproximadamente 50.000 m² en el sector real estate."
+      ],
+      "l1": ["proyectos con múltiples actores y falta de coordinación", "iniciativas con desvíos de costos, plazos o alcance", "negocios sin una estructura clara de control", "momentos de redefinición estratégica"],
+      "l2": ["análisis del contexto, objetivos y restricciones", "estructuración de flujos económicos y operativos", "identificación de riesgos críticos y variables sensibles", "evaluación de escenarios y toma de decisiones estratégicas"],
+      "l3": ["planificación general y control del cronograma", "seguimiento de costos, hitos y desvíos", "coordinación entre equipos técnicos y proveedores", "reportes claros para la toma de decisiones"],
+      "l4": ["diagnóstico integral del estado del proyecto", "identificación de fallas estructurales y operativas", "revisión de objetivos, alcance y viabilidad", "reordenamiento de prioridades y recursos"],
+      "l5": ["formación de equipos en sociedades operativas", "elaboración de proyectos y puesta en marcha", "coordinación comercial de desarrollos inmobiliarios", "definición clara de roles y responsabilidades"],
+      "l6": ["definición de kpis relevantes para cada proyecto", "diseño de procesos claros y documentados", "tableros de control para seguimiento periódico", "detección temprana de desvíos"]
+    },
+    en: {
+      "hero-title": "Management Services",
+      "hero-sub": "real estate, corporate and institutional projects",
+      "hero-desc": "I support real estate, corporate, and institutional projects with a management perspective focused on organizing, aligning, and executing in complex contexts. I act as a nexus between the client, technical teams, and daily management, safeguarding the project's direction, deadlines, and investment.",
+      "back": "back",
+      "m0": "background and experience",
+      "m1": "when to intervene",
+      "m2": "business models",
+      "m3": "integral management",
+      "m4": "project reformulation",
+      "m5": "teams and coordination",
+      "m6": "metrics and processes",
+      "p1": "this service is designed for contexts where the project requires an external, objective perspective and decision-making capacity.",
+      "p2": "development and structuring of solid business models to transform assets into viable economic units.",
+      "p3": "professional management of ongoing projects, acting as a control and coordination figure among actors.",
+      "p4": "strategic intervention on projects showing deviations or results below expectations.",
+      "p5": "design, organization, and coordination of work teams aligning roles and dynamics.",
+      "p6": "implementation of indicators and processes that allow measuring, controlling and replicating results.",
+      
+      "t-p1": "I support real estate, corporate, and institutional projects through a management approach focused on organizing, aligning, and maintaining control in complex environments. My work centers on transforming visions and objectives into executable processes, safeguarding both the project's direction and the investment involved.",
+      "t-p2": "My trajectory is built on scenarios involving multiple stakeholders, critical decisions, sensitive budgets, and demanding deadlines. In this framework, the challenge is not only to execute but to coordinate interests, anticipate deviations, and provide judgment at key decision-making moments.",
+      "t-p3": "I intervene in initial stages as well as in reformulation or reorganization processes, acting as a link between the client, technical teams, and daily management. I integrate planning, budget control, and operational monitoring to ensure coherence between what is projected and what is executed.",
+      "t-p4": "Due to professional confidentiality, projects are presented generically, prioritizing the description of the type of intervention and value provided rather than exposing names or brands.",
+      
+      "l0": [
+        "consultant for the national treasury attorney's office in international arbitrations (icsid).",
+        "valuation for the acquisition of top-tier companies.",
+        "strategic assessment and valuation of projects and land for acquisition and development.",
+        "urban planning programs and coding for 'nuevo tigre' (including nordelta) and the coastal development of hudson, berazategui.",
+        "active management in the development of approximately 50,000 sqm in the real estate sector."
+      ],
+      "l1": ["projects with multiple stakeholders and lack of coordination", "initiatives with cost, deadline, or scope deviations", "businesses without a clear control structure", "strategic redefinition moments"],
+      "l2": ["context, objective, and constraint analysis", "economic and operational flow structuring", "critical risk identification", "scenario evaluation and strategic decision making"],
+      "l3": ["general planning and schedule control", "cost, milestone, and deviation tracking", "coordination between technical teams and suppliers", "clear reports for decision making"],
+      "l4": ["comprehensive project status diagnosis", "structural and operational failure identification", "objectives, scope, and viability review", "priority and resource reordering"],
+      "l5": ["team building in operating companies", "project development and startup", "commercial coordination of real estate developments", "clear role and responsibility definition"],
+      "l6": ["definition of relevant kpis for each project", "design of clear and documented processes", "dashboards for periodic monitoring", "early detection of deviations"]
+    }
+  };
+
+
+  function setLanguage(lang) {
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[lang][key]) el.innerText = translations[lang][key];
+    });
+    updateList('list-trayectoria', translations[lang].l0);
+    updateList('list-cuando', translations[lang].l1);
+    updateList('list-modelos', translations[lang].l2);
+    updateList('list-gerenciamiento', translations[lang].l3);
+    updateList('list-reformulacion', translations[lang].l4);
+    updateList('list-equipos', translations[lang].l5);
+    updateList('list-metricas', translations[lang].l6);
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  }
+
+
+  function updateList(id, items) {
+    const list = document.getElementById(id);
+    if (list) list.innerHTML = items.map(text => `<li>${text}</li>`).join('');
+  }
+
+
+  function openScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(id);
+    if(target) {
+      target.classList.add('active');
+      window.scrollTo(0,0);
+    }
+  }
+
+
+  window.onload = () => setLanguage('es');
+</script>
+</body>
+</html>
